@@ -1,9 +1,9 @@
 # chatluna-plugin-steam-status-monitor
 
 > [!NOTE]
-> 当前版本面向 **ChatLuna v2 / Cordis 4 内测环境**，尚未发布到公共 npm 或 Koishi 插件市场。请使用私有 registry、本地 `.tgz` 或源码链接方式安装。首版不提供 WebUI，也不自动导入 AstrBot 历史数据。
+> 当前版本面向 **ChatLuna v2 / Cordis 4 **，尚未发布到公共 npm 或 Koishi 插件市场。请使用私有 registry、本地 `.tgz` 或源码链接方式安装。
 
-当前包版本为 **1.0.0**，是 [astrbot_plugin_steam_status_monitor](https://github.com/Maoer233/astrbot_plugin_steam_status_monitor) **v4.13.3** 的 ChatLuna v2 / Cordis 4 原生重写。
+当前包版本为 **1.0.0**，是 [astrbot_plugin_steam_status_monitor](https://github.com/Maoer233/astrbot_plugin_steam_status_monitor) **v4.13.1** 的 ChatLuna v2 / Cordis 4 原生重写。
 
 包含 Steam 玩家状态监控、游玩会话与排行榜、上下线防抖、成就轮询、价格与史低查询、游戏库新入库播报、11 类图片卡片、35 条指令和 `steam_owned_games` AI 工具。
 
@@ -593,17 +593,6 @@ data/steam-monitor/
 - 数据库读取失败时取消启动并跳过后续写入，避免用空快照覆盖现有数据。
 - 卸载时停止主轮询与游戏库循环，取消会话/成就后台任务，并等待数据库写入完成。
 
-### 8.4 从 AstrBot 旧版迁移
-
-首版**不提供旧 JSON 自动导入或迁移工具**。不要把旧版 `.json` 直接放入 `data/steam-monitor/` 并期望自动生效。
-
-迁移建议：
-
-1. 备份旧插件数据与当前 Minato 数据库。
-2. 在新实例中重新配置 API Key、代理与权限。
-3. 使用 `/steam.addid` 重建监控名单，并重新执行 `/steam.on`。
-4. 如需彻底清理，先备份后再手动处理 `steam_monitor_*` 表和 `data/steam-monitor/` 目录。
-
 ## 9. 演示截图
 
 以下图片来自仓库 `assets/images/`，用于展示消息形态；实际渲染以当前版本为准。
@@ -736,4 +725,4 @@ npm run deploy -- user@host:/remote/path
 
 本项目沿用 **MIT License**，版权信息见 [LICENSE](./LICENSE)。
 
-感谢 AstrBot 原插件作者 [@Maoer233](https://github.com/Maoer233) 与社区贡献者提供的原始功能与测试契约。本迁移版以 [astrbot_plugin_steam_status_monitor v4.13.3](https://github.com/Maoer233/astrbot_plugin_steam_status_monitor) 为移植基准。
+感谢 AstrBot 原插件作者 [@Maoer233](https://github.com/Maoer233) 与社区贡献者提供的原始功能与测试契约。本迁移版以 [astrbot_plugin_steam_status_monitor v4.13.1](https://github.com/Maoer233/astrbot_plugin_steam_status_monitor) 为移植基准。
