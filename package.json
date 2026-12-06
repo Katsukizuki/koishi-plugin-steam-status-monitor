@@ -1,0 +1,96 @@
+{
+  "name": "chatluna-plugin-steam-status-monitor",
+  "version": "1.0.0",
+  "description": "Steam 玩家状态监控：在线/游戏状态推送、游玩会话、排行榜、成就、价格史低与游戏库新入库播报（含图片卡片）",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "docs",
+    "chatluna.example.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:render": "vitest run tests/infrastructure/render",
+    "pack": "node scripts/pack.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "clean": "node scripts/clean.mjs"
+  },
+  "keywords": [
+    "chatluna-plugin",
+    "chatluna",
+    "steam",
+    "monitor",
+    "bot"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Katsukizuki/koishi_steam_status_monitor",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Katsukizuki/koishi_steam_status_monitor.git"
+  },
+  "peerDependencies": {
+    "@chatluna/schema": "^2.0.0-alpha.0",
+    "@chatluna/tool": "^2.0.0-alpha.0",
+    "@satorijs/core": "~4.6.1",
+    "chatluna": "^2.0.0-alpha.0",
+    "cordis": "4.0.0-rc.12",
+    "koishi": "^4.18.11"
+  },
+  "peerDependenciesMeta": {
+    "@satorijs/core": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@satorijs/element": "^3.2.0",
+    "https-proxy-agent": "^9.1.0",
+    "socks-proxy-agent": "^10.1.0",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@cordisjs/plugin-database": "^4.2.0",
+    "@cordisjs/plugin-timer": "^1.1.4",
+    "@satorijs/core": "~4.6.1",
+    "@types/node": "~24.19.4",
+    "@types/yauzl": "^3.4.0",
+    "cordis": "4.0.0-rc.12",
+    "koishi": "^4.18.11",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.12",
+    "yazl": "^3.3.1"
+  },
+  "cordis": {
+    "description": {
+      "zh": "Steam 玩家状态监控（状态推送 / 排行榜 / 成就 / 价格 / 游戏库）",
+      "en": "Steam player status monitor (presence, sessions, leaderboard, achievements, price, owned games)"
+    },
+    "service": {
+      "required": [
+        "koishi",
+        "database",
+        "tools",
+        "timer",
+        "chat"
+      ],
+      "implements": []
+    }
+  }
+}

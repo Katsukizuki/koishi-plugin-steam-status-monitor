@@ -1,0 +1,52 @@
+# ChatLuna v2 插件树示例。请合并到实例现有 chatluna.yml，不要覆盖其它插件配置。
+# v2 的 chatluna.yml 是插件条目列表，不是 v1 的 plugins 映射。
+- id: steam-status-monitor
+  name: chatluna-plugin-steam-status-monitor
+  config:
+    # 必填
+    steamApiKey: "replace-me"
+    # 可选
+    sgdbApiKey: ""
+    itadApiKey: ""
+
+    # 价格
+    priceCurrency: CNY
+    priceRegion: CN
+    priceCompareRegions: NONE
+
+    # 轮询
+    fixedPollInterval: 0
+    smartPollIntervals: "1,3,5,10,20,30"
+    retryTimes: 3
+    maxGroupSize: 20
+
+    # 通知
+    notifySendText: true
+    notifySendImage: true
+    notifyQuietHours: "0,0"
+    enableAchievementPoll: true
+    enableUserOnlineNotify: false
+    enableUserOfflineNotify: false
+
+    # 游戏库
+    enableOwnedGamesNotify: false
+    ownedGamesPollInterval: 1800
+    ownedGamesNotifyStyle: auto
+    ownedGamesDailyBudget: 3000
+
+    # 排行
+    rankPushHour: 8
+    rankPushMinute: 30
+
+    # 权限：群主=4、群管=3、成员=1
+    adminAuthority: 3
+    memberAuthority: 1
+
+    # 代理与 TLS（不要关闭证书校验）
+    enableProxy: false
+    proxyUrl: ""
+    sslCaFile: ""
+
+    # 字体
+    fontDownloadEnabled: true
+    fontDownloadTimeoutSec: 600

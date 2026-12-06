@@ -1,0 +1,49 @@
+node_modules/
+lib/
+vendor/
+dist/
+coverage/
+*.tgz
+*.zip
+*.tar.gz
+*.tsbuildinfo
+*.log
+logs/
+.DS_Store
+Thumbs.db
+
+# Local toolchain and editor state
+.tools/
+.zcode/
+.vscode/
+.idea/
+
+# Local configuration and secrets
+.env
+.env.*
+config.local.*
+secrets.*
+*.pem
+*.key
+
+# Runtime-generated files
+.tmp/
+data/
+test-output/
+.cache/
+cache/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime-downloaded fonts and caches
+assets/fonts/*.otf
+assets/fonts/*.ttf
+assets/fonts/*.ttc
+assets/fonts/*.woff
+assets/fonts/*.woff2
+
+# Read-only upstream reference copy
+reference/
