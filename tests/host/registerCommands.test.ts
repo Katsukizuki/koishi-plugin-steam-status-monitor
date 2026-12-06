@@ -162,6 +162,26 @@ describe('registerCommands', () => {
     expect(second.send).not.toHaveBeenCalled()
   })
 
+  it('waits for in-flight price selections on dispose and rejects new ones', async () => {
+    const { host, registration } = createHost()
+    host.priceCandidates.put('test\u0000bot\u0000123\u0000u1', [new ItadGame('1', 'One')])
+    let finish!: (value: { kind: 'text'; text: string }) => void
+    vi.mocked(executePriceSelection).mockImplementationOnce(() => new Promise((resolve) => { finish = resolve }))
+    const selected = session('1')
+    expect(registration.intercept(selected)).toBe(true)
+
+    let disposed = false
+    const disposal = registration.dispose().then(() => { disposed = true })
+    await Promise.resolve()
+    expect(disposed).toBe(false)
+    expect(registration.intercept(session('1'))).toBe(false)
+
+    finish({ kind: 'text', text: 'selected' })
+    await disposal
+    expect(disposed).toBe(true)
+    expect(selected.send).toHaveBeenCalledWith('selected')
+  })
+
   it('consumes valid numeric price selections and leaves other messages alone', async () => {
     const { listeners, host, registration } = createHost()
     host.priceCandidates.put('test\u0000bot\u0000123\u0000u1', [new ItadGame('1', 'One')])

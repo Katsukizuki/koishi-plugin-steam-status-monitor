@@ -257,6 +257,7 @@ export function createHostRuntime(options: CreateHostRuntimeOptions) {
       await Promise.all([blacklist.whenIdle(), overrides.whenIdle()])
       await fontPack.close()
       await priceQuery.close()
+      fonts.dispose()
       transport.destroy()
       redactor.clear()
     },

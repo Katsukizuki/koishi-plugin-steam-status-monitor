@@ -1,7 +1,7 @@
-# chatluna-plugin-steam-status-monitor
+# koishi-plugin-steam-status-monitor
 
 > [!NOTE]
-> 当前版本面向 **ChatLuna v2 / Cordis 4 **，尚未发布到公共 npm 或 Koishi 插件市场。请使用私有 registry、本地 `.tgz` 或源码链接方式安装。
+> 当前版本面向 **ChatLuna v2 / Cordis 4**。ChatLuna v2 仍处于封闭内测，所需的 `@chatluna/*` 2.x peer 依赖尚未发布到公共 npm，因此暂时不能通过公共 npm 或 Koishi 插件市场完整安装。请使用私有 registry、本地 `.tgz` 或源码链接方式安装。
 
 当前包版本为 **1.0.0**，是 [astrbot_plugin_steam_status_monitor](https://github.com/Maoer233/astrbot_plugin_steam_status_monitor) **v4.13.1** 的 ChatLuna v2 / Cordis 4 原生重写。
 
@@ -9,7 +9,7 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D24-339933?logo=node.js&logoColor=white)
 ![ChatLuna](https://img.shields.io/badge/ChatLuna-v2%20alpha-6C5CE7)
-![Cordis](https://img.shields.io/badge/Cordis-4.0.0--rc.12-555555)
+![Cordis](https://img.shields.io/badge/Cordis-4.0.0--rc.14-555555)
 ![Koishi](https://img.shields.io/badge/Koishi-%5E4.18.11-00B2A9)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
@@ -76,7 +76,7 @@
 | 上下线通知 | 纯文本 | 可同时发送文本与状态卡图片 |
 | QQ 官方面板 | 3 条 `qq菜单*` 指令与专属配置 | 未移植，交由宿主 Satori / Koishi 适配器负责 |
 
-更多移植边界与架构约定见 [docs/porting-conventions.md](./docs/porting-conventions.md)。
+更多移植边界与架构约定见 [docs/porting-conventions.md](https://github.com/Katsukizuki/koishi-plugin-steam-status-monitor/blob/main/docs/porting-conventions.md)。
 
 ## 3. 环境要求与前置准备
 
@@ -86,7 +86,7 @@
 | --- | --- |
 | Node.js | `>=24` |
 | ChatLuna | `^2.0.0-alpha.0` |
-| Cordis | `4.0.0-rc.12` |
+| Cordis | `^4.0.0-rc.14` |
 | Koishi | `^4.18.11` |
 | 数据库 | Minato 数据库服务，默认 SQLite 即可 |
 | 必需注入服务 | `koishi`、`database`、`tools`、`timer`、`chat` |
@@ -118,7 +118,7 @@
 如果私有 registry 中已存在该包：
 
 ```bash
-npm install chatluna-plugin-steam-status-monitor
+npm install koishi-plugin-steam-status-monitor
 ```
 
 否则在迁移版源码目录构建并打包：
@@ -133,13 +133,13 @@ npm run pack
 产物位于：
 
 ```text
-dist/chatluna-plugin-steam-status-monitor.tgz
+dist/koishi-plugin-steam-status-monitor.tgz
 ```
 
 在 ChatLuna 实例目录安装该 tarball：
 
 ```bash
-npm install /path/to/chatluna-plugin-steam-status-monitor.tgz
+npm install /path/to/koishi-plugin-steam-status-monitor.tgz
 ```
 
 > [!WARNING]
@@ -158,7 +158,7 @@ npm link
 然后在 ChatLuna 实例目录执行：
 
 ```bash
-npm link chatluna-plugin-steam-status-monitor
+npm link koishi-plugin-steam-status-monitor
 ```
 
 ### 4.3 在 `chatluna.yml` 中启用
@@ -167,7 +167,7 @@ ChatLuna v2 的 `chatluna.yml` 是插件条目列表，不是 v1 的 `plugins` �
 
 ```yaml
 - id: steam-status-monitor
-  name: chatluna-plugin-steam-status-monitor
+  name: koishi-plugin-steam-status-monitor
   config:
     # 业务必填
     steamApiKey: "YOUR_STEAM_API_KEY"
@@ -219,7 +219,7 @@ ChatLuna v2 的 `chatluna.yml` 是插件条目列表，不是 v1 的 `plugins` �
     fontDownloadTimeoutSec: 600
 ```
 
-完整示例见 [chatluna.example.yml](./chatluna.example.yml)。
+完整示例见 [chatluna.example.yml](https://github.com/Katsukizuki/koishi-plugin-steam-status-monitor/blob/main/chatluna.example.yml)。
 
 ### 4.4 5 分钟快速开始
 
@@ -681,7 +681,7 @@ src/
 host → application → infrastructure → domain
 ```
 
-运行时状态归属于 `apply` 创建的对象图，不使用模块级可变单例，以满足 ChatLuna v2 热重载要求。详细约定见 [docs/porting-conventions.md](./docs/porting-conventions.md)。
+运行时状态归属于 `apply` 创建的对象图，不使用模块级可变单例，以满足 ChatLuna v2 热重载要求。详细约定见 [docs/porting-conventions.md](https://github.com/Katsukizuki/koishi-plugin-steam-status-monitor/blob/main/docs/porting-conventions.md)。
 
 ### 11.2 本地开发命令
 
@@ -712,7 +712,7 @@ npm run deploy -- user@host:/remote/path
 
 `deploy` 仅通过 `scp` 上传产物，不会在远端自动安装或重启服务。
 
-当以下内容变化时，应在同一提交中同步更新本 README 与 [chatluna.example.yml](./chatluna.example.yml)：
+当以下内容变化时，应在同一提交中同步更新本 README 与 [chatluna.example.yml](https://github.com/Katsukizuki/koishi-plugin-steam-status-monitor/blob/main/chatluna.example.yml)：
 
 - `src/config.ts` 的字段、默认值、取值范围或热更新白名单；
 - `commandCatalog.ts` 的指令、参数、别名或点号解析规则；
