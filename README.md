@@ -74,8 +74,6 @@
 | 图片渲染 | Pillow | `@napi-rs/canvas`，直接输出内存 `Buffer` |
 | 网络代理 | 原插件代理逻辑 | 插件独立 `HttpClient`，由 `enableProxy`、`proxyUrl`、`sslCaFile` 控制 |
 | 上下线通知 | 纯文本 | 可同时发送文本与状态卡图片 |
-| WebUI | AstrBot 管理页 | 首版不提供 |
-| 历史数据 | 旧 JSON 数据 | 首版不提供自动导入或迁移工具 |
 | QQ 官方面板 | 3 条 `qq菜单*` 指令与专属配置 | 未移植，交由宿主 Satori / Koishi 适配器负责 |
 
 更多移植边界与架构约定见 [docs/porting-conventions.md](./docs/porting-conventions.md)。
