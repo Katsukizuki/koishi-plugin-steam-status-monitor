@@ -72,11 +72,16 @@ async function sendCommandResult(session: HostSession, result: CommandResult): P
 export interface RegisterCommandsResult {
   /** 数字选号拦截；返回 true 表示消息已被消费。 */
   intercept(session: HostSession): boolean
+  /** 停止接收新选号并等待已启动的选号任务结束。 */
+  dispose(): Promise<void>
 }
 
 export function registerCommands(ctx: Context, host: HostRuntime): RegisterCommandsResult {
   const deps = createCommandDeps(host)
   const selectionsInFlight = new Set<string>()
+  const selectionTasks = new Set<Promise<void>>()
+  let disposed = false
+  let disposal: Promise<void> | null = null
   ctx.middleware((session, next) => {
     const content = String(session.content ?? '')
     const normalized = normalizeCommandSource(content)
@@ -168,6 +173,7 @@ export function registerCommands(ctx: Context, host: HostRuntime): RegisterComma
   })
 
   const intercept = (session: HostSession): boolean => {
+    if (disposed) return false
     const content = String(session.content ?? '').trim()
     if (!/^\d+$/.test(content)) return false
     const key = conversationKeyOf(session)
@@ -182,7 +188,7 @@ export function registerCommands(ctx: Context, host: HostRuntime): RegisterComma
     if (selectionsInFlight.has(key)) return true
     selectionsInFlight.add(key)
     const context = commandContext(session, content)
-    void (async () => {
+    const task = (async () => {
       try {
         await sendCommandResult(session, await executePriceSelection(deps, context, content))
       } catch (error) {
@@ -192,6 +198,11 @@ export function registerCommands(ctx: Context, host: HostRuntime): RegisterComma
         selectionsInFlight.delete(key)
       }
     })()
+    selectionTasks.add(task)
+    void task.then(
+      () => selectionTasks.delete(task),
+      () => selectionTasks.delete(task),
+    )
     return true
   }
 
@@ -199,5 +210,18 @@ export function registerCommands(ctx: Context, host: HostRuntime): RegisterComma
     if (intercept(session as unknown as HostSession)) return true
   })
   if (ctx.tools) ctx.tools.define(createOwnedGamesTool(host.ownedService))
-  return { intercept }
+  return {
+    intercept,
+    dispose() {
+      if (!disposal) {
+        disposal = (async () => {
+          disposed = true
+          await Promise.allSettled([...selectionTasks])
+          selectionTasks.clear()
+          selectionsInFlight.clear()
+        })()
+      }
+      return disposal
+    },
+  }
 }

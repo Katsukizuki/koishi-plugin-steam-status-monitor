@@ -104,13 +104,12 @@ export function pyInt(value: unknown): number | null {
   return Number(text.replace(/_/g, ''))
 }
 
-const FLOAT_VIEW = new DataView(new ArrayBuffer(8))
-
 /** 把有限正的 double 精确分解为 mantissa × 2^exponent（mantissa 为整数）。 */
 function decomposeFloat(value: number): { mantissa: bigint; exponent: number } {
-  FLOAT_VIEW.setFloat64(0, value)
-  const hi = FLOAT_VIEW.getUint32(0)
-  const lo = FLOAT_VIEW.getUint32(4)
+  const view = new DataView(new ArrayBuffer(8))
+  view.setFloat64(0, value)
+  const hi = view.getUint32(0)
+  const lo = view.getUint32(4)
   const expBits = (hi >>> 20) & 0x7ff
   const fraction = (BigInt(hi & 0xfffff) << 32n) | BigInt(lo)
   if (expBits === 0) return { mantissa: fraction, exponent: -1074 }

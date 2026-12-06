@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { GlobalFonts } from '@napi-rs/canvas'
 import {
   FontBook,
   applyMask,
@@ -131,6 +132,11 @@ describe('canvas toolkit', () => {
     // 同一路径重复注册返回同一个字体族
     expect(book.use(path, 20, false)).toBe(font)
     expect(book.use(null, 20, false)).toBeNull()
+    const family = /"([^"]+)"/.exec(font!)?.[1]
+    expect(family).toBeTruthy()
+    expect(GlobalFonts.has(family!)).toBe(true)
+    book.dispose()
+    expect(GlobalFonts.has(family!)).toBe(false)
   })
 })
 

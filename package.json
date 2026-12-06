@@ -1,6 +1,7 @@
 {
-  "name": "chatluna-plugin-steam-status-monitor",
+  "name": "koishi-plugin-steam-status-monitor",
   "version": "1.0.0",
+  "private": false,
   "description": "Steam 玩家状态监控：在线/游戏状态推送、游玩会话、排行榜、成就、价格史低与游戏库新入库播报（含图片卡片）",
   "type": "module",
   "main": "lib/index.js",
@@ -15,8 +16,6 @@
   "files": [
     "lib",
     "assets",
-    "docs",
-    "chatluna.example.yml",
     "README.md",
     "LICENSE"
   ],
@@ -30,6 +29,8 @@
     "clean": "node scripts/clean.mjs"
   },
   "keywords": [
+    "koishi-plugin",
+    "koishi",
     "chatluna-plugin",
     "chatluna",
     "steam",
@@ -40,17 +41,17 @@
     "node": ">=24"
   },
   "license": "MIT",
-  "homepage": "https://github.com/Katsukizuki/koishi_steam_status_monitor",
+  "homepage": "https://github.com/Katsukizuki/koishi-plugin-steam-status-monitor",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Katsukizuki/koishi_steam_status_monitor.git"
+    "url": "git+https://github.com/Katsukizuki/koishi-plugin-steam-status-monitor.git"
   },
   "peerDependencies": {
     "@chatluna/schema": "^2.0.0-alpha.0",
     "@chatluna/tool": "^2.0.0-alpha.0",
     "@satorijs/core": "~4.6.1",
     "chatluna": "^2.0.0-alpha.0",
-    "cordis": "4.0.0-rc.12",
+    "cordis": "^4.0.0-rc.14",
     "koishi": "^4.18.11"
   },
   "peerDependenciesMeta": {
@@ -71,11 +72,27 @@
     "@satorijs/core": "~4.6.1",
     "@types/node": "~24.19.4",
     "@types/yauzl": "^3.4.0",
-    "cordis": "4.0.0-rc.12",
+    "cordis": "^4.0.0-rc.14",
     "koishi": "^4.18.11",
     "typescript": "~5.9.3",
     "vitest": "^4.1.12",
     "yazl": "^3.3.1"
+  },
+  "koishi": {
+    "description": {
+      "zh": "Steam 玩家状态监控（状态推送 / 排行榜 / 成就 / 价格 / 游戏库）",
+      "en": "Steam player status monitor (presence, sessions, leaderboard, achievements, price, owned games)"
+    },
+    "service": {
+      "required": [
+        "database",
+        "tools",
+        "timer",
+        "chat"
+      ],
+      "optional": [],
+      "implements": []
+    }
   },
   "cordis": {
     "description": {

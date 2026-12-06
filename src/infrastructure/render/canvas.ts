@@ -6,7 +6,7 @@
  * 字体注册封装在 FontBook 实例里，由运行时持有，避免模块级可变状态。
  */
 import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas'
-import type { Canvas, Image, SKRSContext2D } from '@napi-rs/canvas'
+import type { Canvas, FontKey, Image, SKRSContext2D } from '@napi-rs/canvas'
 import { createHash } from 'node:crypto'
 import { pyFixed, pyRound } from '../../domain/pyCompat.js'
 
@@ -341,24 +341,23 @@ export const formatMiB = (bytes: number): string => pyFixed(bytes / (1024 * 1024
  * 相同路径只注册一次；注册失败的路径返回 null，由调用方继续尝试下一个候选。
  */
 export class FontBook {
-  private readonly registered = new Map<string, string | null>()
+  private readonly registered = new Map<string, { family: string; key: FontKey } | null>()
 
   use(path: string | null | undefined, sizePx: number, bold: boolean): string | null {
     if (!path) return null
-    let family = this.registered.get(path)
-    if (family === undefined) {
-      family = `ssm-${createHash('sha1').update(path).digest('hex').slice(0, 16)}`
+    let entry = this.registered.get(path)
+    if (entry === undefined) {
+      const family = `ssm-${createHash('sha1').update(path).digest('hex').slice(0, 16)}`
       try {
-        if (!GlobalFonts.registerFromPath(path, family)) {
-          family = null
-        }
+        const key = GlobalFonts.registerFromPath(path, family)
+        entry = key ? { family, key } : null
       } catch {
-        family = null
+        entry = null
       }
-      this.registered.set(path, family)
+      this.registered.set(path, entry)
     }
-    if (!family) return null
-    return `${bold ? 700 : 400} ${sizePx}px "${family}"`
+    if (!entry) return null
+    return `${bold ? 700 : 400} ${sizePx}px "${entry.family}"`
   }
 
   /** 按候选顺序找一个能注册的字体；全部失败时返回 null。 */
@@ -368,6 +367,16 @@ export class FontBook {
       if (font) return font
     }
     return null
+  }
+
+  /** 注销本实例注册的字体，避免热重载后污染进程级全局字体表。 */
+  dispose(): void {
+    const keys: FontKey[] = []
+    for (const entry of this.registered.values()) {
+      if (entry) keys.push(entry.key)
+    }
+    this.registered.clear()
+    if (keys.length) GlobalFonts.removeBatch(keys)
   }
 }
 

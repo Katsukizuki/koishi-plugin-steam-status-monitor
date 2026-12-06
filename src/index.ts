@@ -21,18 +21,24 @@ export const name = 'steam-status-monitor'
 export const inject = ['koishi', 'database', 'tools', 'timer', 'chat']
 
 export function apply(ctx: Context, config: ConfigType): void {
-  const host = createHostRuntime({ ctx, config })
-  registerCommands(ctx, host)
   ctx.effect(async () => {
+    const host = createHostRuntime({ ctx, config })
+    let commands: ReturnType<typeof registerCommands> | null = null
     try {
+      commands = registerCommands(ctx, host)
       await host.start()
     } catch (error) {
       host.logger.error(`steam-status-monitor 启动失败: ${error}`)
+      await commands?.dispose()
       await host.stop()
       throw error
     }
-    return async () => { await host.stop() }
+    return async () => {
+      try {
+        await commands?.dispose()
+      } finally {
+        await host.stop()
+      }
+    }
   })
 }
-
-export type { ConfigType }
